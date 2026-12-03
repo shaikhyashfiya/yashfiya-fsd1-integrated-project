@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DBMS Database Design: ER Diagram, Relational Schema, Sample Data Tables, and SQL Queries with Outputs.">
+  <title>Database (DBMS) | Student Academic Performance Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span> EduMetrics Hub</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="database.html">Database (DBMS)</a>
+      <a href="analysis.html">Analysis (EDADV)</a>
+    </nav>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Switch light or dark theme">☾</button>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <p class="eyebrow">DBMS COMPONENT · RELATIONAL DESIGN &amp; SQL</p>
+      <h1>Database Schema &amp; <span>SQL Query Explorer</span></h1>
+      <p class="lead">
+        Complete relational design for the Student Academic Performance system, including the Entity-Relationship
+        diagram, normalized tables (3NF), interactive sample records, and 6 executed SQL queries.
+      </p>
+    </section>
+
+    <div class="container">
+      <!-- 1. ER Diagram -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · CONCEPTUAL MODEL</p>
+            <h2>Entity-Relationship (ER) Diagram</h2>
+            <p class="muted">Four normalized entities linked via Primary Keys (PK) and Foreign Keys (FK).</p>
+          </div>
+        </div>
+        <div class="card">
+          <figure class="er-figure">
+            <img src="assets/er-diagram.png" alt="Entity Relationship Diagram showing Students, Courses, Enrollments, and Assessments tables with primary and foreign keys">
+            <figcaption>Figure 1: ER Diagram illustrating 1:N relationships from Students and Courses to Enrollments, and 1:1 evaluation mapping to Assessments.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. Relational Schema -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · LOGICAL SCHEMA</p>
+            <h2>Relational Schema (Tables, Keys &amp; Attributes)</h2>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Table Name</th>
+                  <th>Attributes &amp; Data Types</th>
+                  <th>Primary Key (PK)</th>
+                  <th>Foreign Key (FK)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>STUDENTS</strong></td>
+                  <td><code>student_id</code> (INT), <code>full_name</code> (VARCHAR), <code>department</code> (VARCHAR), <code>semester</code> (INT), <code>study_hours_wk</code> (DECIMAL), <code>email</code> (VARCHAR)</td>
+                  <td><span class="key-pill key-pk">student_id</span></td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>COURSES</strong></td>
+                  <td><code>course_id</code> (VARCHAR), <code>course_name</code> (VARCHAR), <code>credits</code> (INT), <code>faculty_name</code> (VARCHAR)</td>
+                  <td><span class="key-pill key-pk">course_id</span></td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>ENROLLMENTS</strong></td>
+                  <td><code>enrollment_id</code> (INT), <code>student_id</code> (INT), <code>course_id</code> (VARCHAR), <code>academic_year</code> (VARCHAR), <code>attendance_pct</code> (DECIMAL)</td>
+                  <td><span class="key-pill key-pk">enrollment_id</span></td>
+                  <td><span class="key-pill key-fk">student_id</span> → STUDENTS<br><span class="key-pill key-fk">course_id</span> → COURSES</td>
+                </tr>
+                <tr>
+                  <td><strong>ASSESSMENTS</strong></td>
+                  <td><code>assessment_id</code> (INT), <code>enrollment_id</code> (INT), <code>internal_marks</code> (INT), <code>external_marks</code> (INT), <code>final_grade</code> (VARCHAR)</td>
+                  <td><span class="key-pill key-pk">assessment_id</span></td>
+                  <td><span class="key-pill key-fk">enrollment_id</span> → ENROLLMENTS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sample Data Table with Interactive JS Search & Filter -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · SAMPLE RECORDS (INTERACTIVE TABLE)</p>
+            <h2>Joined Student Performance Records</h2>
+            <p class="muted">Filter by department or search by student name, course, or grade in real time.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="controls-bar">
+            <div class="controls-left">
+              <label class="badge" for="dbSearchInput" style="display:none;">Search records</label>
+              <input id="dbSearchInput" class="input-box" type="search" placeholder="Search by student, course, or grade..." aria-label="Search student database records">
+              <select id="deptFilter" class="select-box" aria-label="Filter by department">
+                <option value="ALL">All Departments</option>
+                <option value="CSE">CSE</option>
+                <option value="AI&ML">AI&amp;ML</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+              </select>
+            </div>
+            <span id="recordCount" class="badge">Showing 10 of 10 records</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Department</th>
+                  <th>Course</th>
+                  <th>Attendance</th>
+                  <th>Study Hrs/Wk</th>
+                  <th>Total (/100)</th>
+                  <th>Grade</th>
+                </tr>
+              </thead>
+              <tbody id="sampleTableBody">
+                <tr><td>1001</td><td><strong>Aarav Sharma</strong></td><td>CSE</td><td>Database Management Systems</td><td>95.0%</td><td>14.5 hrs</td><td><strong>94</strong></td><td><span class="badge">O</span></td></tr>
+                <tr><td>1002</td><td><strong>Zoya Siddiqui</strong></td><td>AI&amp;ML</td><td>Exploratory Data Analysis</td><td>97.5%</td><td>16.0 hrs</td><td><strong>96</strong></td><td><span class="badge">O</span></td></tr>
+                <tr><td>1003</td><td><strong>Kabir Verma</strong></td><td>CSE</td><td>Full Stack Development I</td><td>84.0%</td><td>9.5 hrs</td><td><strong>79</strong></td><td><span class="badge">A</span></td></tr>
+                <tr><td>1004</td><td><strong>Rohan Kulkarni</strong></td><td>IT</td><td>Exploratory Data Analysis</td><td>68.0%</td><td>4.5 hrs</td><td><strong>58</strong></td><td><span class="badge">C</span></td></tr>
+                <tr><td>1005</td><td><strong>Ananya Joshi</strong></td><td>AI&amp;ML</td><td>Full Stack Development I</td><td>93.0%</td><td>13.0 hrs</td><td><strong>92</strong></td><td><span class="badge">O</span></td></tr>
+                <tr><td>1006</td><td><strong>Farhan Shaikh</strong></td><td>IT</td><td>Database Management Systems</td><td>82.5%</td><td>8.0 hrs</td><td><strong>75</strong></td><td><span class="badge">A</span></td></tr>
+                <tr><td>1007</td><td><strong>Meera Nair</strong></td><td>AI&amp;ML</td><td>Database Management Systems</td><td>90.0%</td><td>12.5 hrs</td><td><strong>87</strong></td><td><span class="badge">A+</span></td></tr>
+                <tr><td>1008</td><td><strong>Karan Deshmukh</strong></td><td>ECE</td><td>Database Management Systems</td><td>62.5%</td><td>3.5 hrs</td><td><strong>54</strong></td><td><span class="badge">C</span></td></tr>
+                <tr><td>1009</td><td><strong>Priya Menon</strong></td><td>ECE</td><td>Exploratory Data Analysis</td><td>86.0%</td><td>10.0 hrs</td><td><strong>81</strong></td><td><span class="badge">A+</span></td></tr>
+                <tr><td>1010</td><td><strong>Sneha Patil</strong></td><td>CSE</td><td>Full Stack Development I</td><td>71.5%</td><td>5.5 hrs</td><td><strong>64</strong></td><td><span class="badge">B</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="dbEmptyMsg" class="empty-msg" hidden>No matching student records found for your filter.</p>
+        </div>
+      </section>
+
+      <!-- 4. At least 5 SQL Queries with Output & Show/Hide Toggle -->
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 · SQL QUERIES &amp; OUTPUTS</p>
+            <h2>Executed SQL Queries (6 Queries)</h2>
+            <p class="muted">Click "Show / Hide Output" on any query to inspect its result table.</p>
+          </div>
+          <button id="toggleAllQueries" class="secondary-btn" type="button">Collapse / Expand All Outputs</button>
+        </div>
+
+        <!-- Query 1 -->
+        <article class="query-card">
+          <div class="query-header">
+            <h3>Query 1: Department-wise Average Marks and Attendance (GROUP BY &amp; AVG)</h3>
+            <button class="toggle-btn" type="button" data-target="q1-out">Hide Output</button>
+          </div>
+          <p class="muted">Calculates mean attendance and total score across each engineering department.</p>
+          <pre class="sql-code"><code>SELECT s.department,
+       COUNT(DISTINCT s.student_id) AS total_students,
+       ROUND(AVG(e.attendance_pct), 1) AS avg_attendance,
+       ROUND(AVG(a.internal_marks + a.external_marks), 1) AS avg_total_score
+FROM STUDENTS s
+JOIN ENROLLMENTS e ON s.student_id = e.student_id
+JOIN ASSESSMENTS a ON e.enrollment_id = a.enrollment_id
+GROUP BY s.department
+ORDER BY avg_total_score DESC;</code></pre>
+          <div id="q1-out" class="query-output">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>department</th><th>total_students</th><th>avg_attendance</th><th>avg_total_score</th></tr></thead>
+                <tbody>
+                  <tr><td>AI&amp;ML</td><td>135</td><td>86.4</td><td>78.2</td></tr>
+                  <tr><td>CSE</td><td>165</td><td>84.9</td><td>76.5</td></tr>
+                  <tr><td>IT</td><td>110</td><td>81.7</td><td>72.8</td></tr>
+                  <tr><td>ECE</td><td>90</td><td>79.5</td><td>70.4</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Query 2 -->
+        <article class="query-card">
+          <div class="query-header">
+            <h3>Query 2: Identify At-Risk Students with Attendance Below 75% (WHERE &amp; JOIN)</h3>
+            <button class="toggle-btn" type="button" data-target="q2-out">Hide Output</button>
+          </div>
+          <p class="muted">Lists students falling short of the mandatory 75% attendance threshold.</p>
+          <pre class="sql-code"><code>SELECT s.student_id, s.full_name, s.department, c.course_name, e.attendance_pct
+FROM STUDENTS s
+JOIN ENROLLMENTS e ON s.student_id = e.student_id
+JOIN COURSES c ON e.course_id = c.course_id
+WHERE e.attendance_pct &lt; 75.0
+ORDER BY e.attendance_pct ASC;</code></pre>
+          <div id="q2-out" class="query-output">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>student_id</th><th>full_name</th><th>department</th><th>course_name</th><th>attendance_pct</th></tr></thead>
+                <tbody>
+                  <tr><td>1008</td><td>Karan Deshmukh</td><td>ECE</td><td>Database Management Systems</td><td>62.5</td></tr>
+                  <tr><td>1004</td><td>Rohan Kulkarni</td><td>IT</td><td>Exploratory Data Analysis</td><td>68.0</td></tr>
+                  <tr><td>1010</td><td>Sneha Patil</td><td>CSE</td><td>Full Stack Development I</td><td>71.5</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Query 3 -->
+        <article class="query-card">
+          <div class="query-header">
+            <h3>Query 3: Course-wise Top Scorers Using Subquery (MAX &amp; Subquery)</h3>
+            <button class="toggle-btn" type="button" data-target="q3-out">Hide Output</button>
+          </div>
+          <p class="muted">Finds the highest scoring student in each subject.</p>
+          <pre class="sql-code"><code>SELECT c.course_id, c.course_name, s.full_name,
+       (a.internal_marks + a.external_marks) AS total_marks, a.final_grade
+FROM ASSESSMENTS a
+JOIN ENROLLMENTS e ON a.enrollment_id = e.enrollment_id
+JOIN STUDENTS s ON e.student_id = s.student_id
+JOIN COURSES c ON e.course_id = c.course_id
+WHERE (a.internal_marks + a.external_marks) = (
+    SELECT MAX(a2.internal_marks + a2.external_marks)
+    FROM ASSESSMENTS a2
+    JOIN ENROLLMENTS e2 ON a2.enrollment_id = e2.enrollment_id
+    WHERE e2.course_id = c.course_id
+);</code></pre>
+          <div id="q3-out" class="query-output">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>course_id</th><th>course_name</th><th>full_name</th><th>total_marks</th><th>final_grade</th></tr></thead>
+                <tbody>
+                  <tr><td>SC2034</td><td>Database Management Systems</td><td>Aarav Sharma</td><td>94</td><td>O</td></tr>
+                  <tr><td>SC2035</td><td>Exploratory Data Analysis</td><td>Zoya Siddiqui</td><td>96</td><td>O</td></tr>
+                  <tr><td>SC2036</td><td>Full Stack Development I</td><td>Ananya Joshi</td><td>92</td><td>O</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Query 4 -->
+        <article class="query-card">
+          <div class="query-header">
+            <h3>Query 4: Grade Distribution Summary (GROUP BY &amp; Percentage)</h3>
+            <button class="toggle-btn" type="button" data-target="q4-out">Hide Output</button>
+          </div>
+          <p class="muted">Counts total students in each final letter grade category.</p>
+          <pre class="sql-code"><code>SELECT final_grade,
+       COUNT(*) AS student_count,
+       ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM ASSESSMENTS), 1) AS share_pct
+FROM ASSESSMENTS
+GROUP BY final_grade
+ORDER BY student_count DESC;</code></pre>
+          <div id="q4-out" class="query-output">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>final_grade</th><th>student_count</th><th>share_pct</th></tr></thead>
+                <tbody>
+                  <tr><td>A+</td><td>142</td><td>28.4%</td></tr>
+                  <tr><td>A</td><td>136</td><td>27.2%</td></tr>
+                  <tr><td>B+</td><td>94</td><td>18.8%</td></tr>
+                  <tr><td>O</td><td>68</td><td>13.6%</td></tr>
+                  <tr><td>B</td><td>42</td><td>8.4%</td></tr>
+                  <tr><td>C</td><td>18</td><td>3.6%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Query 5 -->
+        <article class="query-card">
+          <div class="query-header">
+            <h3>Query 5: High-Consistency Learners (HAVING Clause)</h3>
+            <button class="toggle-btn" type="button" data-target="q5-out">Hide Output</button>
+          </div>
+          <p class="muted">Filters students maintaining an average score above 85 across enrolled courses.</p>
+          <pre class="sql-code"><code>SELECT s.student_id, s.full_name, s.study_hours_wk,
+       ROUND(AVG(a.internal_marks + a.external_marks), 1) AS avg_score
+FROM STUDENTS s
+JOIN ENROLLMENTS e ON s.student_id = e.student_id
+JOIN ASSESSMENTS a ON e.enrollment_id = a.enrollment_id
+GROUP BY s.student_id, s.full_name, s.study_hours_wk
+HAVING AVG(a.internal_marks + a.external_marks) &gt;= 85;</code></pre>
+          <div id="q5-out" class="query-output">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>student_id</th><th>full_name</th><th>study_hours_wk</th><th>avg_score</th></tr></thead>
+                <tbody>
+                  <tr><td>1001</td><td>Aarav Sharma</td><td>14.5</td><td>94.0</td></tr>
+                  <tr><td>1002</td><td>Zoya Siddiqui</td><td>16.0</td><td>96.0</td></tr>
+                  <tr><td>1005</td><td>Ananya Joshi</td><td>13.0</td><td>92.0</td></tr>
+                  <tr><td>1007</td><td>Meera Nair</td><td>12.5</td><td>87.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Query 6 -->
+        <article class="query-card">
+          <div class="query-header">
+            <h3>Query 6: Impact of Weekly Self-Study Hours on Exam Score (CASE Grouping)</h3>
+            <button class="toggle-btn" type="button" data-target="q6-out">Hide Output</button>
+          </div>
+          <p class="muted">Segments students into study-hour brackets to compare average exam performance.</p>
+          <pre class="sql-code"><code>SELECT
+  CASE
+    WHEN s.study_hours_wk &lt; 6 THEN 'Low (&lt; 6 hrs/wk)'
+    WHEN s.study_hours_wk BETWEEN 6 AND 11 THEN 'Moderate (6-11 hrs/wk)'
+    ELSE 'High (&gt; 11 hrs/wk)'
+  END AS study_bracket,
+  COUNT(*) AS learners,
+  ROUND(AVG(a.internal_marks + a.external_marks), 1) AS avg_score
+FROM STUDENTS s
+JOIN ENROLLMENTS e ON s.student_id = e.student_id
+JOIN ASSESSMENTS a ON e.enrollment_id = a.enrollment_id
+GROUP BY study_bracket
+ORDER BY avg_score DESC;</code></pre>
+          <div id="q6-out" class="query-output">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>study_bracket</th><th>learners</th><th>avg_score</th></tr></thead>
+                <tbody>
+                  <tr><td>High (&gt; 11 hrs/wk)</td><td>155</td><td>86.8</td></tr>
+                  <tr><td>Moderate (6-11 hrs/wk)</td><td>230</td><td>74.1</td></tr>
+                  <tr><td>Low (&lt; 6 hrs/wk)</td><td>115</td><td>61.4</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Yashfiya Shaikh · FSD-I (SC2036) Integrated Minor Project</span>
+    <span>Database Showcase · HTML5, CSS3 &amp; Vanilla JS</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

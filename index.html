@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FSD-I Integrated Minor Project showcasing DBMS schema, SQL queries, and Exploratory Data Analysis on Student Academic Performance.">
+  <title>Home | Student Academic Performance &amp; Analytics Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span> EduMetrics Hub</a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a class="active" href="index.html">Home</a>
+      <a href="database.html">Database (DBMS)</a>
+      <a href="analysis.html">Analysis (EDADV)</a>
+    </nav>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Switch light or dark theme">☾</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FSD-I (SC2036) · INTEGRATED MINOR PROJECT</p>
+        <h1>Student Academic Performance &amp; <span>Attendance Analytics</span></h1>
+        <p class="lead">
+          An integrated full-stack web showcase connecting <strong>Database Management Systems (DBMS)</strong> and
+          <strong>Exploratory Data Analysis &amp; Visualization (EDADV)</strong> to identify how attendance, study habits,
+          and internal assessments influence final student outcomes.
+        </p>
+        <div class="btn-row">
+          <a class="primary-btn" href="database.html">Explore DBMS &amp; SQL →</a>
+          <a class="secondary-btn" href="analysis.html">View EDA Charts →</a>
+        </div>
+      </div>
+
+      <aside class="card" aria-label="Student and Project Metadata">
+        <span class="badge">Individual Project Submission</span>
+        <h2 style="margin: 12px 0 4px; font-size: 1.3rem;">Student Details</h2>
+        <p class="muted" style="font-size: 0.86rem;">B.Tech Semester 3 · Minor Project (CIA)</p>
+        <ul class="info-list">
+          <li><span>Student Name</span><strong>Yashfiya Shaikh</strong></li>
+          <li><span>PRN / Roll Number</span><strong>SCFU125080</strong></li>
+          <li><span>Programme</span><strong>B.Tech CSE</strong></li>
+          <li><span>Year &amp; Semester</span><strong>2nd Year · 3rd Semester</strong></li>
+          <li><span>Connected Courses</span><strong>DBMS, EDADV, FSD-I</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <div class="container">
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · PROBLEM STATEMENT</p>
+            <h2>Why This Project Matters</h2>
+          </div>
+        </div>
+        <article class="card">
+          <p style="margin-top: 0;">
+            Academic institutions collect attendance logs, internal test scores, self-study survey responses, and final
+            exam results across disconnected spreadsheets. Because these records are rarely unified or visually analyzed,
+            faculty struggle to detect at-risk students early, and students lack clear evidence of how attendance and
+            weekly study hours impact final grades.
+          </p>
+          <p style="margin-bottom: 0;">
+            <strong>Our Solution:</strong> First, we designed a normalized 4-table relational database in <strong>DBMS</strong>
+            to store student, course, enrollment, and assessment records cleanly. Second, we performed
+            <strong>Exploratory Data Analysis (EDADV)</strong> across 500 student records to uncover key performance trends.
+            Finally, this <strong>FSD-I</strong> website presents both components interactively in one place.
+          </p>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · INTEGRATED ARCHITECTURE</p>
+            <h2>Three Courses, One Unified Showcase</h2>
+            <p class="muted">Navigate across pages using the top bar to inspect each component.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge">Course 1 · DBMS</span>
+            <h3>Relational Database</h3>
+            <p class="muted">
+              Includes a 4-entity ER Diagram, normalized relational schema with Primary &amp; Foreign Keys,
+              searchable sample records, and 6 SQL queries with toggleable outputs.
+            </p>
+            <p style="margin-bottom: 0;"><a href="database.html" style="color: var(--primary); font-weight: 700;">Open Database Page →</a></p>
+          </article>
+
+          <article class="card">
+            <span class="badge">Course 2 · EDADV</span>
+            <h3>Exploratory Analysis</h3>
+            <p class="muted">
+              Covers a 500-row, 9-column academic dataset with 4 interactive visualizations, written insights for
+              every chart, and a concise summary of key findings.
+            </p>
+            <p style="margin-bottom: 0;"><a href="analysis.html" style="color: var(--primary); font-weight: 700;">Open Analysis Page →</a></p>
+          </article>
+
+          <article class="card">
+            <span class="badge">Course 3 · FSD-I</span>
+            <h3>Frontend &amp; Interactivity</h3>
+            <p class="muted">
+              Built with semantic HTML5, responsive CSS3, and Vanilla JavaScript featuring live table search,
+              department filtering, query output toggles, and persistent dark mode.
+            </p>
+            <p style="margin-bottom: 0;"><span style="color: var(--muted); font-weight: 600;">HTML5 · CSS3 · Vanilla JS</span></p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Yashfiya Shaikh · FSD-I (SC2036) Integrated Minor Project</span>
+    <span>Built with HTML5, CSS3 &amp; Vanilla JavaScript</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

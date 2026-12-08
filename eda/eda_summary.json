@@ -1,0 +1,268 @@
+{
+  "rows": 500,
+  "columns": 14,
+  "missing_before": {
+    "student_id": 0,
+    "department": 0,
+    "course_id": 0,
+    "attendance_pct": 8,
+    "study_hours_wk": 6,
+    "internal_marks": 0,
+    "external_marks": 0,
+    "total_score": 0,
+    "final_grade": 0
+  },
+  "total_missing_before": 14,
+  "missing_after": 0,
+  "duplicates_before": 0,
+  "risk_counts": {
+    "On-Track": 421,
+    "At-Risk": 79
+  },
+  "descriptive_stats": {
+    "attendance_pct": {
+      "count": 500.0,
+      "mean": 83.68,
+      "std": 8.52,
+      "min": 55.0,
+      "25%": 78.0,
+      "50%": 84.5,
+      "75%": 90.0,
+      "max": 100.0
+    },
+    "study_hours_wk": {
+      "count": 500.0,
+      "mean": 9.19,
+      "std": 4.08,
+      "min": 2.0,
+      "25%": 6.2,
+      "50%": 8.9,
+      "75%": 12.2,
+      "max": 18.0
+    },
+    "internal_marks": {
+      "count": 500.0,
+      "mean": 30.65,
+      "std": 4.27,
+      "min": 16.0,
+      "25%": 28.0,
+      "50%": 31.0,
+      "75%": 34.0,
+      "max": 40.0
+    },
+    "external_marks": {
+      "count": 500.0,
+      "mean": 44.45,
+      "std": 6.69,
+      "min": 23.0,
+      "25%": 40.0,
+      "50%": 45.0,
+      "75%": 49.0,
+      "max": 57.0
+    },
+    "total_score": {
+      "count": 500.0,
+      "mean": 75.1,
+      "std": 10.53,
+      "min": 42.0,
+      "25%": 67.0,
+      "50%": 75.0,
+      "75%": 82.0,
+      "max": 96.0
+    }
+  },
+  "correlation_matrix": {
+    "attendance_pct": {
+      "attendance_pct": 1.0,
+      "study_hours_wk": 0.7485,
+      "internal_marks": 0.8973,
+      "external_marks": 0.9124,
+      "total_score": 0.9436
+    },
+    "study_hours_wk": {
+      "attendance_pct": 0.7485,
+      "study_hours_wk": 1.0,
+      "internal_marks": 0.7567,
+      "external_marks": 0.7618,
+      "total_score": 0.7909
+    },
+    "internal_marks": {
+      "attendance_pct": 0.8973,
+      "study_hours_wk": 0.7567,
+      "internal_marks": 1.0,
+      "external_marks": 0.8379,
+      "total_score": 0.9379
+    },
+    "external_marks": {
+      "attendance_pct": 0.9124,
+      "study_hours_wk": 0.7618,
+      "internal_marks": 0.8379,
+      "external_marks": 1.0,
+      "total_score": 0.9752
+    },
+    "total_score": {
+      "attendance_pct": 0.9436,
+      "study_hours_wk": 0.7909,
+      "internal_marks": 0.9379,
+      "external_marks": 0.9752,
+      "total_score": 1.0
+    }
+  },
+  "department_summary": [
+    {
+      "department": "AI&ML",
+      "total_students": 135,
+      "avg_attendance": 86.53,
+      "avg_study_hours": 10.58,
+      "avg_internal": 32.52,
+      "avg_external": 45.86,
+      "avg_total_score": 78.38,
+      "median_score": 80.0
+    },
+    {
+      "department": "CSE",
+      "total_students": 165,
+      "avg_attendance": 85.0,
+      "avg_study_hours": 9.08,
+      "avg_internal": 30.41,
+      "avg_external": 46.08,
+      "avg_total_score": 76.48,
+      "median_score": 76.0
+    },
+    {
+      "department": "IT",
+      "total_students": 110,
+      "avg_attendance": 81.67,
+      "avg_study_hours": 8.36,
+      "avg_internal": 29.9,
+      "avg_external": 42.92,
+      "avg_total_score": 72.82,
+      "median_score": 72.0
+    },
+    {
+      "department": "ECE",
+      "total_students": 90,
+      "avg_attendance": 79.44,
+      "avg_study_hours": 8.34,
+      "avg_internal": 29.2,
+      "avg_external": 41.21,
+      "avg_total_score": 70.41,
+      "median_score": 72.0
+    }
+  ],
+  "attendance_summary": [
+    {
+      "attendance_bracket": "< 65%",
+      "student_count": 12,
+      "avg_total_score": 45.67,
+      "avg_internal": 19.17,
+      "avg_external": 26.5
+    },
+    {
+      "attendance_bracket": "65-74%",
+      "student_count": 67,
+      "avg_total_score": 61.75,
+      "avg_internal": 25.52,
+      "avg_external": 36.22
+    },
+    {
+      "attendance_bracket": "75-82%",
+      "student_count": 135,
+      "avg_total_score": 69.73,
+      "avg_internal": 28.56,
+      "avg_external": 41.16
+    },
+    {
+      "attendance_bracket": "83-89%",
+      "student_count": 158,
+      "avg_total_score": 77.7,
+      "avg_internal": 31.75,
+      "avg_external": 45.94
+    },
+    {
+      "attendance_bracket": "90-100%",
+      "student_count": 128,
+      "avg_total_score": 87.3,
+      "avg_internal": 35.24,
+      "avg_external": 52.05
+    }
+  ],
+  "study_summary": [
+    {
+      "study_bracket": "Low (< 6 hrs/wk)",
+      "learners": 115,
+      "avg_internal": 25.32,
+      "avg_external": 36.07,
+      "avg_total_score": 61.39
+    },
+    {
+      "study_bracket": "Moderate (6-11 hrs/wk)",
+      "learners": 231,
+      "avg_internal": 30.47,
+      "avg_external": 44.19,
+      "avg_total_score": 74.65
+    },
+    {
+      "study_bracket": "High (> 11 hrs/wk)",
+      "learners": 154,
+      "avg_internal": 34.9,
+      "avg_external": 51.1,
+      "avg_total_score": 85.99
+    }
+  ],
+  "grade_summary": [
+    {
+      "final_grade": "O",
+      "count": 68,
+      "percentage": 13.6
+    },
+    {
+      "final_grade": "A+",
+      "count": 142,
+      "percentage": 28.4
+    },
+    {
+      "final_grade": "A",
+      "count": 136,
+      "percentage": 27.2
+    },
+    {
+      "final_grade": "B+",
+      "count": 94,
+      "percentage": 18.8
+    },
+    {
+      "final_grade": "B",
+      "count": 42,
+      "percentage": 8.4
+    },
+    {
+      "final_grade": "C",
+      "count": 18,
+      "percentage": 3.6
+    }
+  ],
+  "course_summary": [
+    {
+      "course_id": "SC2034",
+      "enrolled": 168,
+      "avg_attendance": 83.67,
+      "avg_total_score": 75.04,
+      "max_score": 94
+    },
+    {
+      "course_id": "SC2035",
+      "enrolled": 166,
+      "avg_attendance": 83.31,
+      "avg_total_score": 74.63,
+      "max_score": 96
+    },
+    {
+      "course_id": "SC2036",
+      "enrolled": 166,
+      "avg_attendance": 84.06,
+      "avg_total_score": 75.62,
+      "max_score": 92
+    }
+  ]
+}

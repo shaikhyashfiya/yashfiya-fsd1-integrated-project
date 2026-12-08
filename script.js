@@ -130,11 +130,11 @@ if (typeof Chart !== "undefined" && document.getElementById("deptChart")) {
   const deptDataMap = {
     score: {
       label: "Average Total Score (/100)",
-      values: [78.2, 76.5, 72.8, 70.4]
+      values: [78.4, 76.5, 72.8, 70.4]
     },
     attendance: {
       label: "Average Attendance (%)",
-      values: [86.4, 84.9, 81.7, 79.5]
+      values: [86.5, 85.0, 81.7, 79.4]
     }
   };
 
@@ -173,7 +173,7 @@ if (typeof Chart !== "undefined" && document.getElementById("deptChart")) {
       labels: ["< 65%", "65–74%", "75–82%", "83–89%", "90–100%"],
       datasets: [{
         label: "Average Exam Score (/100)",
-        data: [53.2, 61.8, 72.4, 80.5, 88.6],
+        data: [45.7, 61.8, 69.7, 77.7, 87.3],
         borderColor: "#6558d3",
         backgroundColor: "rgba(101, 88, 211, 0.16)",
         fill: true,
@@ -212,13 +212,13 @@ if (typeof Chart !== "undefined" && document.getElementById("deptChart")) {
       datasets: [
         {
           label: "Avg Internal Marks (/40)",
-          data: [25.8, 30.2, 34.7],
+          data: [25.3, 30.5, 34.9],
           backgroundColor: "#8b7ff0",
           borderRadius: 6
         },
         {
           label: "Avg External Marks (/60)",
-          data: [35.6, 43.9, 52.1],
+          data: [36.1, 44.2, 51.1],
           backgroundColor: "#6558d3",
           borderRadius: 6
         }

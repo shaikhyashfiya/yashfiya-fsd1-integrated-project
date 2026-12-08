@@ -48,9 +48,9 @@
 
         <div class="card">
           <p style="margin-top: 0;">
-            <strong>Dataset Source:</strong> Academic Performance &amp; Attendance Survey Dataset
-            (<code>student_performance_edadv.csv</code> — compiled from B.Tech Semester 3 internal/external assessment
-            records and weekly study-habit logs).
+            <strong>Dataset Source:</strong> Synthetic Academic Performance &amp; Attendance Dataset
+            (<a href="data/student_performance_edadv.csv" download style="color: var(--primary); font-weight: 700;"><code>data/student_performance_edadv.csv</code></a> — 500 synthetic records compiled for B.Tech Semester 3 EDADV analysis;
+            <a href="report/Final_EDA_Report.pdf" target="_blank" style="color: var(--primary); font-weight: 700;">View Final EDA Report (PDF)</a>).
           </p>
           <div class="table-wrap">
             <table>
@@ -104,9 +104,9 @@
               <div class="chart-box"><canvas id="deptChart" aria-label="Bar chart comparing average performance across departments"></canvas></div>
             </div>
             <div class="insight-box">
-              <strong>Written Insight:</strong> AI&amp;ML (78.2) and CSE (76.5) lead in average total score, closely
-              mirroring their higher average attendance rates (86.4% and 84.9%). Branches with attendance above 84%
-              outperform lower-attendance cohorts by 6 to 8 marks on average.
+              <strong>Written Insight:</strong> AI&amp;ML (78.4) and CSE (76.5) lead in average total score, closely
+              mirroring their higher average attendance rates (86.5% and 85.0%). Branches with attendance above 84%
+              outperform lower-attendance cohorts by 4 to 8 marks on average.
             </div>
           </article>
 
@@ -119,8 +119,8 @@
             </div>
             <div class="insight-box">
               <strong>Written Insight:</strong> There is a strong positive linear relationship between lecture
-              attendance and final marks. Students below the 75% attendance threshold average just 58.4 marks, whereas
-              students in the 90–100% bracket average 88.6 marks—a +30.2 mark gain.
+              attendance and final marks (Pearson <em>r</em> = 0.944). Students below 65% attendance average 45.7 marks
+              (61.8 in 65–74%), whereas students in the 90–100% bracket average 87.3 marks.
             </div>
           </article>
 
@@ -147,7 +147,7 @@
             </div>
             <div class="insight-box">
               <strong>Written Insight:</strong> Increasing weekly self-study beyond 11 hours boosts external end-sem
-              marks substantially (52.1/60 vs. 35.6/60 for low-study learners), proving that consistent self-study
+              marks substantially (51.1/60 vs. 36.1/60 for low-study learners), proving that consistent self-study
               has an even larger impact on final theory exams than on internal assessments.
             </div>
           </article>
@@ -164,9 +164,9 @@
         </div>
         <article class="card">
           <ul class="findings-list">
-            <li><strong>Attendance is the strongest early indicator:</strong> Dropping below 75% attendance correlates with a ~30-point drop in total score compared to &gt;90% attendees, making attendance alerts ideal for early intervention.</li>
-            <li><strong>Self-study drives external exam success:</strong> Students studying &gt;11 hours per week score 25.4 points higher overall than those studying &lt;6 hours per week, primarily driven by end-semester external exam gains.</li>
-            <li><strong>Consistent cross-department performance:</strong> AI&amp;ML and CSE record the highest mean scores (78.2 and 76.5), though all four departments maintain pass rates above 96%.</li>
+            <li><strong>Attendance is the strongest early indicator:</strong> Dropping below 75% attendance correlates strongly with lower exam scores (<em>r</em> = 0.944; 45.7 for &lt;65% vs. 87.3 for 90–100%), making attendance alerts ideal for early intervention.</li>
+            <li><strong>Self-study drives external exam success:</strong> Students studying &gt;11 hours per week score 24.6 points higher overall (86.0 vs. 61.4) than those studying &lt;6 hours per week, primarily driven by end-semester external exam gains.</li>
+            <li><strong>Consistent cross-department performance:</strong> AI&amp;ML and CSE record the highest mean scores (78.4 and 76.5), though all four departments maintain pass rates above 96%.</li>
             <li><strong>Actionable recommendation:</strong> Automated mid-semester warnings for students with &lt;75% attendance or &lt;6 weekly study hours can proactively move Grade B/C learners into the A/A+ bracket.</li>
           </ul>
         </article>
